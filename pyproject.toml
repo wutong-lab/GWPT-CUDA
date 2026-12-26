@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gwpt-cuda"
+version = "1.2.0rc5"
+description = "Adaptive parallel-tempered CUDA inference for compact-binary gravitational waves"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE", "NOTICE", "licenses/*.txt"]
+authors = [{name = "GWPT-CUDA contributors"}]
+keywords = ["gravitational waves", "parallel tempering", "CUDA", "Bayesian inference"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+  "numpy>=2.0,<2.4",
+  "lalsuite>=7.26,<8",
+  "scipy>=1.13",
+  "h5py>=3.10",
+  "arviz>=0.18,<0.24",
+  "matplotlib>=3.8",
+  "PyYAML>=6.0",
+  "threadpoolctl>=3.2",
+]
+
+[project.optional-dependencies]
+cuda = ["cupy-cuda12x>=13.0,<14"]
+native = ["cupy-cuda12x>=13.0,<14", "bbhx==1.2.3", "bbhx-cuda12x==1.2.3"]
+bilby = ["bilby>=2.6"]
+hybrid = ["lalsuite>=7.26,<8"]
+
+[project.scripts]
+gwpt = "gwpt_cuda.app:main"
+gwpt-hl = "gwpt.__main__:main"
+gwpt-event = "gwpt_cuda.event_bundle:main"
+gwpt-gate = "gwpt_cuda.gate:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gwpt", "gwpt_cuda", "gwpt_cuda.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"gwpt_cuda" = ["examples/*.yaml", "_network/**/*.py", "_network/**/*.cu", "_network/**/*.json", "_backend/**/*.py", "_backend/**/*.cu", "_backend/**/*.cuh", "_backend/**/*.h", "_backend/**/*.hpp", "**/*.hh", "_backend/**/*.json"]
+"gwpt_cuda._backend" = ["**/*.py", "**/*.cu", "**/*.cuh", "**/*.h", "**/*.hpp", "**/*.hh", "**/*.json"]
+
+

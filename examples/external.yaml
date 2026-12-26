@@ -1,0 +1,15 @@
+event:
+  name: BBH-demo
+  detectors: HL
+  geometry: triangle
+  trigger_time: 1400000000.0
+  start_time: 1399999994.0
+  duration: 8.0
+  f_min: 20.0
+  f_max: 448.0
+  reference_frequency: 20.0
+  chirp_mass: [28.0, 34.0]
+  mass_ratio: [0.25, 1.0]
+  luminosity_distance: [10.0, 10000.0]
+  distance_prior: uniform_volume
+  time_offset: [-0.1, 0.1]

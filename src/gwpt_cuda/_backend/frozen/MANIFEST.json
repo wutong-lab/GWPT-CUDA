@@ -1,0 +1,7 @@
+{
+  "source_sha256": "58d8a9925f02efda48efd2ac70691a435b4ee4e5f73d9285c1970577ad4c10cd",
+  "files": {
+    "code/arithmetic.py": "115be7768c1e83cdb6b0230ac9574bf6ecf01845c4a9daa50df8c1bc080422c9",
+    "code/ordinary_cuda.py": "5592ead693f538e13461140815f9eed1da9e838c121c4e329ffb88aeb7d52c78"
+  }
+}

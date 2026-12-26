@@ -1,0 +1,43 @@
+event:
+  name: BBH-hl
+  detectors: HL
+  geometry: triangle
+  trigger_time: 1400000000.0
+  start_time: 1399999994.0
+  duration: 8.0
+  f_min: 20.0
+  f_max: 448.0
+  reference_frequency: 20.0
+  chirp_mass: [28.0, 34.0]
+  mass_ratio: [0.25, 1.0]
+  luminosity_distance: [10.0, 10000.0]
+  distance_prior: uniform_volume
+  time_offset: [-0.1, 0.1]
+
+source:
+  chirp_mass: 31.0
+  mass_ratio: 0.75
+  a_1: 0.38
+  a_2: 0.26
+  tilt_1: 1.0
+  tilt_2: 1.4
+  phi_12: 1.1
+  phi_jl: 2.0
+  theta_jn: 0.7
+  phase: 0.65
+  luminosity_distance: 1000.0
+  geocent_time_offset: 0.002
+  ra: 1.75
+  dec: -0.28
+  psi: 0.88
+
+injection:
+  engine: lal
+  waveform: IMRPhenomXPHM
+  noise_seed: 61214
+
+run:
+  seed: 9131
+  profile: long
+  waveform: IMRPhenomXPHM
+  workers: 4

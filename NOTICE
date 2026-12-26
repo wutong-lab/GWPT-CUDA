@@ -1,0 +1,50 @@
+Source attribution and licenses
+===============================
+
+The generated waveform and coordinate sources derive from LALSuite. Source
+headers identify upstream commit 2c00d8c200308422036d0a23b7c0394f7c73faad and carry
+GPL version 2 or later notices. Those headers are retained in this distribution.
+The combined source distribution uses GPL-2.0-or-later, with the license text in
+LICENSE. The original driver and packaging MIT notice is retained in
+licenses/MIT-driver.txt.
+
+The CUDA implementation, event transports, sampler and proposal schedules were
+adapted from the GWPE-CUDA research implementation. Numerical source identities
+are recorded in NUMERICAL_SOURCES.json.
+
+LALSuite source is available at https://git.ligo.org/lscsoft/lalsuite.
+GNU GPL version 2 is available at https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.
+
+CuPy, NumPy, SciPy, h5py, ArviZ, Matplotlib, PyYAML and LALSuite are runtime
+requirements under their respective project licenses. NVIDIA driver and runtime
+components retain their own terms. Detector data and reference posteriors are
+provided separately by the analysis user.
+
+The portable interface covers data conversion, simulation and network
+projection. Bilby is an optional runtime dependency. Example PSDs are obtained
+at run time. No observational data or posterior samples are distributed.
+
+Version 1.2.0rc2 connects the existing native GPU waveform implementations to
+the portable and prepared-event interfaces. XHM, Pv2 and TaylorF2 adapters and
+the W01/W02 waveform contracts come from the earlier GWPE-CUDA source tree.
+The PhenomD time-origin and polarization conversions come from that project's
+NVIDIA backend. The GWTC-1 adapter uses only its 13 source columns. Calibration
+is handled by the detector model. Native HM uses the previously bundled BBHx
+1.2.3 device math in phenomhm_math. BBHx and bbhx-cuda12x 1.2.3 are optional
+runtime dependencies for D, HM and Pv2. The original source headers and
+license notices are retained.
+
+Version 1.2.0rc3 adapts the project's parallel_gamma preparation for FP64
+XPHM. xphmst_gamma.cuh and xphmst_solve.cuh are derived from the bundled
+LALSuite-based implementation and natural cubic spline adapter. The frozen
+RKF45 and formula files remain in the package with their original notices.
+The changes affect device execution.
+
+Version 1.2.0rc4 shares the identical generated definitions used by XAS and
+XHM under xas_generated.cuh. The separate kernels and original notices remain.
+
+Version 1.2.0rc5 uses the R14 sampler from the r29 analyses, with variable
+detector dimensions and sky proposals for single sites and the ET triangle.
+The full Python interface, network projection and waveform backends are
+adapted from the 1.2.0 release candidates. NUMERICAL_SOURCES.json lists
+SHA-256 digests of the source files distributed with this release.

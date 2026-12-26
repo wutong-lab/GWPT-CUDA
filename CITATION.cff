@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and the waveform and event-data sources used in your analysis."
+title: "GWPT-CUDA"
+version: "1.2.0rc5"
+license: GPL-2.0-or-later
+type: software
+authors:
+  - name: "GWPT-CUDA contributors"
+keywords:
+  - gravitational waves
+  - CUDA
+  - parallel tempering

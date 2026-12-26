@@ -1,0 +1,6 @@
+# Preserve the exact sampler files across checkouts.
+src/gwpt_cuda/** -text
+LICENSE -text
+NOTICE -text
+licenses/** -text
+NUMERICAL_SOURCES.json -text
