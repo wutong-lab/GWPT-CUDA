@@ -2,7 +2,7 @@
 
 在单张 NVIDIA 显卡上对双黑洞引力波信号做贝叶斯参数估计。程序采用并行回火马尔可夫链蒙特卡洛采样，在原始分析频率网格上用原生 CUDA 完成探测器投影和双精度似然计算。波形可由多核 CPU、GPU 或两者协同生成。
 
-[English](README.md) · [中文教程](docs/tutorial.zh-CN.md) · [调用示例](examples/README.md) · [输入格式](docs/data.md) · [H1+L1 专用格式](docs/hl.md)
+[English](README.md) · [中文教程](docs/tutorial.zh-CN.md) · [调用示例](examples/README.md) · [输入格式](docs/data.md) · [H1+L1 专用格式](docs/hl.md) · [arXiv:2612.47196](https://arxiv.org/abs/2612.47196) · [论文引用](#论文引用)
 
 ## 安装
 
@@ -75,4 +75,26 @@ print(result["status"], result["retained"])
 
 已有观测可从 [Bilby 干涉仪对象](examples/from_bilby.py) 或[制备好的频域应变](examples/projected_data.py) 接入。使用 L1 到达时刻的 H1+L1 数据请使用[专用接口](docs/hl.md)。
 
-[许可证](LICENSE) · [代码来源](NOTICE) · [软件引用](CITATION.cff)
+## 论文引用
+
+如果你在研究中使用 GWPT-CUDA，请引用我们的论文 [Rapid Gravitational-Wave Inference with Batched Parallel Tempering](https://arxiv.org/abs/2612.47196)，并注明所用波形模型和观测数据的来源。
+
+[获取 BibTeX](CITATION.bib) · [DOI 10.48550/arXiv.2612.47196](https://doi.org/10.48550/arXiv.2612.47196)
+
+```bibtex
+@misc{wu2026rapidgravitationalwaveinferencebatched,
+  title         = {Rapid Gravitational-Wave Inference with Batched Parallel Tempering},
+  author        = {Hengyu Wu and Tonghua Liu and Cheng-Gang Shao and
+                   Shuo Cao and Bing Sun and Marek Biesiada and Kai Liao},
+  year          = {2026},
+  eprint        = {2612.47196},
+  archivePrefix = {arXiv},
+  primaryClass  = {astro-ph.IM},
+  doi           = {10.48550/arXiv.2612.47196},
+  url           = {https://arxiv.org/abs/2612.47196}
+}
+```
+
+---
+
+[许可证](LICENSE) · [代码来源](NOTICE) · [引用元数据](CITATION.cff)

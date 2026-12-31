@@ -1,12 +1,37 @@
 cff-version: 1.2.0
-message: "Please cite this software and the waveform and event-data sources used in your analysis."
+message: "If you use GWPT-CUDA, please cite the paper below and the waveform and event-data sources used in your analysis."
 title: "GWPT-CUDA"
 version: "1.2.0rc5"
 license: GPL-2.0-or-later
 type: software
+repository-code: "https://github.com/wutong-lab/GWPT-CUDA"
 authors:
   - name: "GWPT-CUDA contributors"
 keywords:
   - gravitational waves
   - CUDA
   - parallel tempering
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Rapid Gravitational-Wave Inference with Batched Parallel Tempering"
+  authors:
+    - family-names: "Wu"
+      given-names: "Hengyu"
+    - family-names: "Liu"
+      given-names: "Tonghua"
+    - family-names: "Shao"
+      given-names: "Cheng-Gang"
+    - family-names: "Cao"
+      given-names: "Shuo"
+    - family-names: "Sun"
+      given-names: "Bing"
+    - family-names: "Biesiada"
+      given-names: "Marek"
+    - family-names: "Liao"
+      given-names: "Kai"
+  journal: "arXiv:2612.47196"
+  year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.47196"
+  url: "https://arxiv.org/abs/2612.47196"

@@ -2,7 +2,7 @@
 
 Bayesian parameter estimation for binary black holes on a single NVIDIA GPU. GWPT-CUDA combines parallel-tempered Markov chain Monte Carlo with native CUDA detector projection and a double-precision likelihood on the supplied frequency grid. Generate waveforms on the CPU, the GPU, or both.
 
-[中文](README.zh-CN.md) · [Tutorial](docs/tutorial.md) · [Examples](examples/README.md) · [Input format](docs/data.md) · [Prepared H1 + L1 data](docs/hl.md)
+[中文](README.zh-CN.md) · [Tutorial](docs/tutorial.md) · [Examples](examples/README.md) · [Input format](docs/data.md) · [Prepared H1 + L1 data](docs/hl.md) · [arXiv:2612.47196](https://arxiv.org/abs/2612.47196) · [Citation](#citation)
 
 ## Install
 
@@ -75,4 +75,26 @@ The default R14 schedule used for the r29 analyses starts with 8 temperatures, a
 
 Use [Bilby data](examples/from_bilby.py) or [conditioned detector strain](examples/projected_data.py) to analyze your own signals. For L1-referenced H1+L1 inputs, use the separate [prepared-event interface](docs/hl.md).
 
-[GPL-2.0-or-later](LICENSE) · [Attribution](NOTICE) · [Citation](CITATION.cff)
+## Citation
+
+If you use GWPT-CUDA in your research, please cite [Rapid Gravitational-Wave Inference with Batched Parallel Tempering](https://arxiv.org/abs/2612.47196). Please also credit the waveform models and data sources you use.
+
+[BibTeX](CITATION.bib) · [DOI 10.48550/arXiv.2612.47196](https://doi.org/10.48550/arXiv.2612.47196)
+
+```bibtex
+@misc{wu2026rapidgravitationalwaveinferencebatched,
+  title         = {Rapid Gravitational-Wave Inference with Batched Parallel Tempering},
+  author        = {Hengyu Wu and Tonghua Liu and Cheng-Gang Shao and
+                   Shuo Cao and Bing Sun and Marek Biesiada and Kai Liao},
+  year          = {2026},
+  eprint        = {2612.47196},
+  archivePrefix = {arXiv},
+  primaryClass  = {astro-ph.IM},
+  doi           = {10.48550/arXiv.2612.47196},
+  url           = {https://arxiv.org/abs/2612.47196}
+}
+```
+
+---
+
+[GPL-2.0-or-later](LICENSE) · [Attribution](NOTICE) · [Citation metadata](CITATION.cff)
