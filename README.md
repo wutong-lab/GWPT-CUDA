@@ -1,8 +1,32 @@
 # GWPT-CUDA
 
-Bayesian parameter estimation for binary black holes on a single NVIDIA GPU. GWPT-CUDA combines parallel-tempered Markov chain Monte Carlo with native CUDA detector projection and a double-precision likelihood on the supplied frequency grid. Generate waveforms on the CPU, the GPU, or both.
+[![arXiv:2612.47196](https://img.shields.io/badge/arXiv-2612.47196-B31B1B.svg)](https://arxiv.org/abs/2612.47196)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](#install)
+[![CUDA 12](https://img.shields.io/badge/CUDA-12-568500.svg)](#install)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-555555.svg)](LICENSE)
 
-[中文](README.zh-CN.md) · [Tutorial](docs/tutorial.md) · [Examples](examples/README.md) · [Input format](docs/data.md) · [Prepared H1 + L1 data](docs/hl.md) · [arXiv:2612.47196](https://arxiv.org/abs/2612.47196) · [Citation](#citation)
+**Bayesian inference for binary black hole mergers on a single NVIDIA GPU.**
+
+GWPT-CUDA is a Python library for gravitational-wave parameter estimation. It uses parallel-tempered Markov chain Monte Carlo and batches proposals across temperatures. Native CUDA kernels compute detector responses and evaluate the network likelihood in double precision on the full analysis frequency grid. Waveforms can be generated on the CPU, the GPU, or both.
+
+[中文](README.zh-CN.md) · [Install](#install) · [Tutorial](docs/tutorial.md) · [Examples](examples/README.md) · [Input format](docs/data.md) · [Prepared H1 + L1 data](docs/hl.md) · [Citation](#citation)
+
+## Paper
+
+**[Rapid Gravitational-Wave Inference with Batched Parallel Tempering](https://arxiv.org/abs/2612.47196)**<br>
+Hengyu Wu, Tonghua Liu, Cheng-Gang Shao, Shuo Cao, Bing Sun, Marek Biesiada, and Kai Liao (2026).
+
+[arXiv:2612.47196](https://arxiv.org/abs/2612.47196) · [PDF](https://arxiv.org/pdf/2612.47196) · [BibTeX](CITATION.bib) · [DOI](https://doi.org/10.48550/arXiv.2612.47196)
+
+We reanalyzed five binary black hole mergers from GWTC-5.0 using a multicore CPU and a single GeForce RTX 4070 SUPER. Each 55-dimensional analysis took **20.5–23.8 minutes**, including initialization, warmup, and 10,000 production iterations.
+
+<p align="center">
+  <a href="https://arxiv.org/pdf/2612.47196#page=2">
+    <img src="docs/figures/framework.svg" width="560" alt="Proposals from eight temperatures are batched for CPU waveform generation and GPU likelihood evaluation. After local updates and swaps, the cold chain supplies posterior samples.">
+  </a>
+</p>
+
+**Figure 1.** At each half step, 16 walkers at each of eight temperatures propose new states. When all 128 proposals require new waveforms, the CPU generates them in parallel and the GPU evaluates the network likelihood for the entire batch in one call.
 
 ## Install
 

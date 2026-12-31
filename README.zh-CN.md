@@ -1,8 +1,32 @@
 # GWPT-CUDA
 
-在单张 NVIDIA 显卡上对双黑洞引力波信号做贝叶斯参数估计。程序采用并行回火马尔可夫链蒙特卡洛采样，在原始分析频率网格上用原生 CUDA 完成探测器投影和双精度似然计算。波形可由多核 CPU、GPU 或两者协同生成。
+[![arXiv:2612.47196](https://img.shields.io/badge/arXiv-2612.47196-B31B1B.svg)](https://arxiv.org/abs/2612.47196)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](#安装)
+[![CUDA 12](https://img.shields.io/badge/CUDA-12-568500.svg)](#安装)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-555555.svg)](LICENSE)
 
-[English](README.md) · [中文教程](docs/tutorial.zh-CN.md) · [调用示例](examples/README.md) · [输入格式](docs/data.md) · [H1+L1 专用格式](docs/hl.md) · [arXiv:2612.47196](https://arxiv.org/abs/2612.47196) · [论文引用](#论文引用)
+**用单张 NVIDIA 显卡对双黑洞并合信号进行贝叶斯参数估计。**
+
+GWPT-CUDA 是一个用于引力波参数估计的 Python 库。它采用并行回火马尔可夫链蒙特卡洛采样，将不同温度层的候选点合为一批。原生 CUDA 核函数在完整的分析频率网格上计算探测器响应，并以双精度计算探测器网络似然。波形可由多核 CPU、GPU 或两者协同生成。
+
+[English](README.md) · [安装](#安装) · [中文教程](docs/tutorial.zh-CN.md) · [调用示例](examples/README.md) · [输入格式](docs/data.md) · [H1+L1 专用格式](docs/hl.md) · [论文引用](#论文引用)
+
+## 相关论文
+
+**[Rapid Gravitational-Wave Inference with Batched Parallel Tempering](https://arxiv.org/abs/2612.47196)**<br>
+Hengyu Wu, Tonghua Liu, Cheng-Gang Shao, Shuo Cao, Bing Sun, Marek Biesiada, and Kai Liao (2026).
+
+[arXiv:2612.47196](https://arxiv.org/abs/2612.47196) · [PDF](https://arxiv.org/pdf/2612.47196) · [BibTeX](CITATION.bib) · [DOI](https://doi.org/10.48550/arXiv.2612.47196)
+
+我们用多核 CPU 和一张 GeForce RTX 4070 SUPER 重新分析了 GWTC-5.0 中的五个双黑洞并合事件。每个事件的 55 维联合推断耗时 **20.5–23.8 分钟**，包括初态搜索、预热和 10,000 次生产迭代。
+
+<p align="center">
+  <a href="https://arxiv.org/pdf/2612.47196#page=2">
+    <img src="docs/figures/framework.svg" width="560" alt="八个温度层的候选点合为一批，CPU 并行生成波形，GPU 计算似然，各层更新状态并尝试交换，冷层输出后验样本。">
+  </a>
+</p>
+
+**图 1**　每个半步，8 个温度层各有 16 个行者提出新状态。当全部 128 个候选点都需要新波形时，CPU 并行生成波形，GPU 通过一次调用计算整批候选点的探测器网络似然。
 
 ## 安装
 
